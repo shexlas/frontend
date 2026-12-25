@@ -12,6 +12,30 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
+/* Site-wide background image: portrait art on phones, landscape art on wider screens.
+   A fixed pseudo-element is used instead of background-attachment: fixed, which iOS Safari ignores. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to bottom, rgba(10, 10, 18, 0.72) 0%, rgba(10, 10, 18, 0.82) 60%, rgba(10, 10, 18, 0.92) 100%),
+    url('/images/bg-mobile.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+@media (min-width: 768px) {
+  body::before {
+    background-image:
+      linear-gradient(to bottom, rgba(10, 10, 18, 0.7) 0%, rgba(10, 10, 18, 0.8) 60%, rgba(10, 10, 18, 0.9) 100%),
+      url('/images/bg-desktop.jpg');
+  }
+}
+
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: #12121e; }
 ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
